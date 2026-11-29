@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Baloo 2", system-ui, sans-serif;
+  --font-body: "Nunito", system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: "Nunito", system-ui, sans-serif;
+    color: #2D3047;
+    background-color: #FFF8E1;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Baloo 2", system-ui, sans-serif;
+  }
+}
+
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+.text-3d-title {
+  text-shadow:
+    0 3px 0 #D97706,
+    0 6px 0 #92400E,
+    0 10px 20px rgba(45, 48, 71, 0.35);
+}
+
+.text-3d-white {
+  text-shadow:
+    0 3px 0 rgba(45, 48, 71, 0.25),
+    0 6px 14px rgba(45, 48, 71, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

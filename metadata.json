@@ -1,0 +1,8 @@
+{
+  "name": "MISI KATA 3D – Petualangan Mengenal Awalan ber-",
+  "description": "Media pembelajaran interaktif Bahasa Indonesia kelas 4 SD Kurikulum Merdeka tentang awalan ber- bersama Nara, Bima, dan Bu Rani.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
