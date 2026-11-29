@@ -9,6 +9,7 @@ import { ParallaxSky } from './components/ParallaxSky';
 import { TopNavBar } from './components/TopNavBar';
 import { AppRoute, HomePage } from './pages/HomePage';
 import { CoverPage } from './pages/CoverPage';
+import { ObjectivesPage } from './pages/ObjectivesPage';
 import { StoryPage } from './pages/StoryPage';
 import { MaterialPage } from './pages/MaterialPage';
 import { SummaryPage } from './pages/SummaryPage';
@@ -18,6 +19,7 @@ import { playClickSound } from './utils/sound';
 
 const ROUTE_TITLES: Record<AppRoute, string> = {
   cover: 'MISI KATA 3D',
+  objectives: 'Tujuan Pembelajaran',
   story: 'Cerita Pembuka',
   home: 'Peta Petualangan Sekolah',
   material: 'Ruang Kelas · Materi Awalan ber-',
@@ -74,10 +76,17 @@ export default function App() {
           >
             {route === 'cover' && (
               <CoverPage
-                onStart={() => navigate('story')}
+                onStart={() => navigate('objectives')}
                 onGoHome={() => navigate('home')}
                 soundEnabled={soundEnabled}
                 onToggleSound={toggleSound}
+              />
+            )}
+
+            {route === 'objectives' && (
+              <ObjectivesPage
+                onContinue={() => navigate('story')}
+                onSkip={() => navigate('home')}
               />
             )}
 

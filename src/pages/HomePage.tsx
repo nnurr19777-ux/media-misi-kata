@@ -1,9 +1,9 @@
 import { motion, useReducedMotion } from 'motion/react';
-import { BookOpen, ClipboardCheck, Gamepad2, GraduationCap, Sparkles } from 'lucide-react';
+import { BookOpen, ClipboardCheck, Gamepad2, GraduationCap, Sparkles, Target } from 'lucide-react';
 import { ASSETS } from '../data/assets';
 import { GuideBubble } from '../components/GuideBubble';
 
-export type AppRoute = 'cover' | 'story' | 'home' | 'material' | 'games' | 'summary' | 'evaluation';
+export type AppRoute = 'cover' | 'objectives' | 'story' | 'home' | 'material' | 'games' | 'summary' | 'evaluation';
 
 interface HomePageProps {
   onNavigate: (route: AppRoute) => void;
@@ -79,14 +79,25 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => onNavigate('story')}
-          className="min-h-[64px] px-6 py-3 rounded-2xl bg-[#FFD54F] border-2 border-[#E6A800] shadow-[0_5px_0_#D99B00] font-display font-bold text-xl text-[#2D3047] inline-flex items-center gap-2 hover:scale-105 transition-transform cursor-pointer shrink-0"
-        >
-          <Sparkles className="w-6 h-6" />
-          <span>Lihat Cerita Pembuka</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <button
+            type="button"
+            onClick={() => onNavigate('objectives')}
+            className="min-h-[64px] px-6 py-3 rounded-2xl bg-[#81C784] border-2 border-[#2E7D32] shadow-[0_5px_0_#2E7D32] font-display font-bold text-xl text-[#2D3047] inline-flex items-center gap-2 hover:scale-105 transition-transform cursor-pointer shrink-0"
+          >
+            <Target className="w-6 h-6" />
+            <span>Tujuan</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('story')}
+            className="min-h-[64px] px-6 py-3 rounded-2xl bg-[#FFD54F] border-2 border-[#E6A800] shadow-[0_5px_0_#D99B00] font-display font-bold text-xl text-[#2D3047] inline-flex items-center gap-2 hover:scale-105 transition-transform cursor-pointer shrink-0"
+          >
+            <Sparkles className="w-6 h-6" />
+            <span>Lihat Cerita Pembuka</span>
+          </button>
+        </div>
       </div>
 
       {/* Interactive School Adventure Map */}
