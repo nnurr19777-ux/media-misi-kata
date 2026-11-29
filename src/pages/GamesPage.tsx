@@ -784,14 +784,24 @@ function SentenceGame({
     setArrangedIndices(next);
 
     if (next.length === item.words.length) {
-      const built = next.map((i) => item.words[i]).join(' ');
-      if (built === item.correctSentence) {
+      const normalize = (s: string) =>
+        s.replace(/\./g, '').replace(/\s+/g, ' ').trim();
+      const built = normalize(next.map((i) => item.words[i]).join(' '));
+      const accepted = (item.acceptedSentences ?? [item.correctSentence]).map(
+        normalize
+      );
+      if (accepted.includes(built)) {
+        const isPrimary = built === normalize(item.correctSentence);
         setSolvedCurrent(true);
         setScore((s) => s + 20);
         playCorrectSound(soundEnabled);
         onPraise();
         setGuideMood('happy');
-        setGuideMsg(`Mantap! Kalimat tersusun rapi: "${item.correctSentence}".`);
+        setGuideMsg(
+          isPrimary
+            ? `Mantap! Kalimat tersusun rapi: "${item.correctSentence}".`
+            : `Benar! Susunan itu juga berterima. Kalimat utama: "${item.correctSentence}".`
+        );
       } else {
         setMistakes((m) => m + 1);
         setShake(true);

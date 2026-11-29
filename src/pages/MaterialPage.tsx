@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
-import { Play, RotateCw, Sparkles, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Play, RotateCw, Sparkles, CheckCircle2, AlertCircle, Lightbulb, X } from 'lucide-react';
 import { ASSETS } from '../data/assets';
 import {
   DOUBLE_R_FORMS,
@@ -66,11 +66,12 @@ export function MaterialPage({ soundEnabled }: MaterialPageProps) {
     bersih: true,
   });
 
-  // Guide state
+  // Guide & Tips Pintas state
   const [guideMood, setGuideMood] = useState<GuideMood>('explain');
   const [guideMsg, setGuideMsg] = useState(
     'Klik tombol tab di atas untuk menjelajahi materi awalan ber- langkah demi langkah!'
   );
+  const [showQuickTip, setShowQuickTip] = useState(false);
 
   const handleSelectTab = (tab: MaterialTab) => {
     playClickSound(soundEnabled);
@@ -919,8 +920,105 @@ export function MaterialPage({ soundEnabled }: MaterialPageProps) {
           </motion.div>
         </AnimatePresence>
 
-        {/* Guide Bubble */}
-        <GuideBubble character="buRani" mood={guideMood} message={guideMsg} />
+        {/* Guide Bubble + Tips Pintas Bu Rani */}
+        <div className="flex flex-col gap-3">
+          <GuideBubble
+            character="buRani"
+            mood={guideMood}
+            message={guideMsg}
+            action={
+              <motion.button
+                type="button"
+                whileHover={prefersReduced ? undefined : { scale: 1.06, rotate: -4 }}
+                whileTap={prefersReduced ? undefined : { scale: 0.95 }}
+                onClick={() => {
+                  playClickSound(soundEnabled);
+                  setShowQuickTip((prev) => !prev);
+                }}
+                aria-expanded={showQuickTip}
+                aria-label="Buka Tips Pintas Bu Rani"
+                className={`flex flex-col items-center justify-center gap-1 px-4 py-2.5 rounded-2xl border-3 font-display font-extrabold cursor-pointer transition-colors shadow-[0_4px_0_#D99B00] ${
+                  showQuickTip
+                    ? 'bg-[#FFE082] border-[#E65100] text-[#E65100]'
+                    : 'bg-[#FFD54F] border-[#D99B00] text-[#2D3047] hover:bg-[#FFE082]'
+                }`}
+              >
+                <Lightbulb
+                  className={`w-8 h-8 ${
+                    showQuickTip
+                      ? 'text-[#E65100] fill-[#FFE082]'
+                      : 'text-[#E65100] fill-[#FFF8E1]'
+                  }`}
+                />
+                <span className="text-sm sm:text-base leading-none">Tips</span>
+              </motion.button>
+            }
+          />
+
+          <AnimatePresence initial={false}>
+            {showQuickTip && (
+              <motion.div
+                key="tips-pintas-card"
+                initial={
+                  prefersReduced
+                    ? { opacity: 0 }
+                    : { opacity: 0, height: 0, y: -8, scale: 0.98 }
+                }
+                animate={
+                  prefersReduced
+                    ? { opacity: 1 }
+                    : { opacity: 1, height: 'auto', y: 0, scale: 1 }
+                }
+                exit={
+                  prefersReduced
+                    ? { opacity: 0 }
+                    : { opacity: 0, height: 0, y: -8, scale: 0.98 }
+                }
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                className="overflow-hidden"
+              >
+                <div className="bg-[#FFFDE7] border-4 border-[#FFD54F] rounded-3xl px-6 py-5 shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-2xl bg-[#FFD54F] border-2 border-[#D99B00] flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                      <Lightbulb className="w-7 h-7 text-[#E65100] fill-[#FFF8E1]" />
+                    </div>
+                    <div className="space-y-1.5">
+                      <div className="flex items-center gap-2">
+                        <span className="inline-block px-3 py-0.5 rounded-lg bg-[#FFE082] border border-[#D99B00] font-display font-extrabold text-lg text-[#E65100]">
+                          Tips Pintas
+                        </span>
+                      </div>
+                      <p className="text-xl sm:text-2xl font-bold text-[#2D3047] leading-snug">
+                        Awalan <span className="text-[#E65100] font-extrabold">ber-</span> akan berubah menjadi{' '}
+                        <span className="text-[#E65100] font-extrabold">be-</span> jika bertemu kata dasar yang berawalan huruf{' '}
+                        <span className="text-[#2E7D32] font-extrabold">r</span>.
+                      </p>
+                      <div className="inline-flex flex-wrap items-center gap-2 bg-white border-2 border-[#FFD54F] rounded-2xl px-4 py-2 text-xl sm:text-2xl font-display font-extrabold text-[#2D3047] shadow-sm">
+                        <span className="text-[#E65100]">ber-</span>
+                        <span>+</span>
+                        <span className="text-[#2E7D32]">renang</span>
+                        <span>=</span>
+                        <WordHighlight word="berenang" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playClickSound(soundEnabled);
+                      setShowQuickTip(false);
+                    }}
+                    aria-label="Tutup Tips Pintas"
+                    className="self-end sm:self-start w-10 h-10 rounded-xl bg-white border-2 border-[#CFD8DC] hover:bg-[#FFF3E0] hover:border-[#FF8A65] flex items-center justify-center text-[#2D3047] cursor-pointer transition-colors shrink-0"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
       </div>
     </div>
   );

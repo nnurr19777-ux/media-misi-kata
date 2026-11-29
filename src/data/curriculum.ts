@@ -374,10 +374,10 @@ export const READING_WORD_MEANINGS: Record<string, ReadingWordMeaning> = {
 export const READING_PARAGRAPHS: string[] = [
   'Pagi ini suasana sekolah tampak bersih dan cerah.',
   'Nara berjalan ke sekolah. Ia bersepatu hitam yang rapi.',
-  'Bima datang sambil bersepeda bersama temannya.',
+  'Bima datang sambil bersepeda dengan temannya.',
   'Sebelum masuk kelas, semua siswa berkumpul di lapangan.',
   'Mereka bernyanyi dengan penuh semangat.',
-  'Setelah itu, mereka belajar bahasa Indonesia bersama Bu Rani.',
+  'Setelah itu, mereka belajar bahasa Indonesia dengan Bu Rani.',
   'Saat jam istirahat, anak-anak bermain lalu beristirahat di bawah pohon yang berdaun rimbun.',
 ];
 
@@ -403,7 +403,7 @@ export const READING_QUESTIONS: ReadingQuestion[] = [
     question: 'Bagaimana cara Bima pergi ke sekolah dalam bacaan?',
     options: ['Berenang', 'Bersepeda', 'Berlari'],
     correctIndex: 1,
-    explanation: 'Pada kalimat ketiga tertulis "Bima datang sambil bersepeda bersama temannya."',
+    explanation: 'Pada kalimat ketiga tertulis "Bima datang sambil bersepeda dengan temannya."',
   },
   {
     id: 2,
@@ -539,7 +539,7 @@ export const DETECTIVE_PARAGRAPHS: DetectiveParagraph[] = [
     id: 2,
     title: 'Kasus 2: Kebun Sekolah',
     tokens: tokenizeSentence(
-      'Pohon mangga di kebun sudah berbuah manis. Bima dan Nara berkebun walaupun potnya terasa berat.',
+      'Pohon mangga di kebun sudah berbuah manis. Bima dan Nara berkebun, tetapi karung tanahnya terasa berat.',
       {
         berbuah: {
           type: 'valid',
@@ -625,6 +625,7 @@ export interface ArrangeSentenceQuestion {
   kind: 'arrange';
   words: string[];
   correctSentence: string;
+  acceptedSentences?: string[];
   image: string;
   hint: string;
 }
@@ -677,6 +678,11 @@ export const SENTENCE_GAME_ITEMS: SentenceGameItem[] = [
     kind: 'arrange',
     words: ['di', 'Ayah', 'kantor', 'bekerja'],
     correctSentence: 'Ayah bekerja di kantor',
+    acceptedSentences: [
+      'Ayah bekerja di kantor',
+      'Ayah di kantor bekerja',
+      'di kantor Ayah bekerja',
+    ],
     image: ASSETS.kartu.bekerja,
     hint: 'Mulai dengan pelaku (Ayah), lalu kegiatan (bekerja).',
   },
@@ -685,6 +691,11 @@ export const SENTENCE_GAME_ITEMS: SentenceGameItem[] = [
     kind: 'arrange',
     words: ['ke', 'bersepeda', 'Nara', 'taman'],
     correctSentence: 'Nara bersepeda ke taman',
+    acceptedSentences: [
+      'Nara bersepeda ke taman',
+      'Nara ke taman bersepeda',
+      'ke taman Nara bersepeda',
+    ],
     image: ASSETS.kartu.bersepeda,
     hint: 'Mulai dengan nama anak (Nara), lalu kegiatannya (bersepeda).',
   },
@@ -725,6 +736,7 @@ export interface EvalQuestionArrange {
   prompt: string;
   words: string[];
   correctSentence: string;
+  acceptedSentences?: string[];
   image: string;
   explanation: string;
 }
@@ -740,7 +752,7 @@ export const EVALUATION_QUESTIONS: EvaluationQuestion[] = [
     id: 1,
     type: 'mc',
     prompt: "Kata dasar dari kata 'berlari' adalah ....",
-    options: ['lari', 'berlar', 'ber', 'larii'],
+    options: ['lari', 'berlar', 'ber', 'lar'],
     correctAnswer: 'lari',
     explanation: "Kata 'berlari' dibentuk dari awalan ber- + kata dasar 'lari'.",
   },
@@ -796,6 +808,11 @@ export const EVALUATION_QUESTIONS: EvaluationQuestion[] = [
     prompt: 'Susun kartu kata berikut menjadi kalimat yang benar!',
     words: ['menari', 'Adik', 'sanggar.', 'berlatih', 'di'],
     correctSentence: 'Adik berlatih menari di sanggar.',
+    acceptedSentences: [
+      'Adik berlatih menari di sanggar',
+      'Adik di sanggar berlatih menari',
+      'di sanggar Adik berlatih menari',
+    ],
     image: ASSETS.kartu.bernyanyi,
     explanation: 'Susunan kalimat yang benar adalah "Adik berlatih menari di sanggar."',
   },

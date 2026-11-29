@@ -146,9 +146,20 @@ export function EvaluationPage({ soundEnabled, onHome }: EvaluationPageProps) {
     setArrangedOrder(next);
 
     if (next.length === question.words.length) {
-      const built = next.map((i) => question.words[i]).join(' ');
-      if (built === question.correctSentence) {
-        markQuestionComplete(true, question.explanation);
+      const normalize = (s: string) =>
+        s.replace(/\./g, '').replace(/\s+/g, ' ').trim();
+      const built = normalize(next.map((i) => question.words[i]).join(' '));
+      const accepted = (
+        question.acceptedSentences ?? [question.correctSentence]
+      ).map(normalize);
+      if (accepted.includes(built)) {
+        const isPrimary = built === normalize(question.correctSentence);
+        markQuestionComplete(
+          true,
+          isPrimary
+            ? question.explanation
+            : `Susunan itu juga berterima! Kalimat utamanya: "${question.correctSentence}"`
+        );
       } else {
         setShake(true);
         playWrongSound(soundEnabled);

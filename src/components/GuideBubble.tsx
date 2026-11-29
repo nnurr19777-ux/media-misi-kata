@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ASSETS, CharacterId } from '../data/assets';
 import { CharacterImage } from './CharacterImage';
@@ -8,6 +9,7 @@ interface GuideBubbleProps {
   character?: CharacterId;
   mood?: GuideMood;
   message: string;
+  action?: ReactNode;
   className?: string;
 }
 
@@ -46,6 +48,7 @@ export function GuideBubble({
   character = 'buRani',
   mood = 'explain',
   message,
+  action,
   className = '',
 }: GuideBubbleProps) {
   const prefersReduced = useReducedMotion();
@@ -77,6 +80,7 @@ export function GuideBubble({
           {message}
         </p>
       </div>
+      {action && <div className="shrink-0">{action}</div>}
     </motion.div>
   );
 }
