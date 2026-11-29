@@ -124,6 +124,21 @@ export const SPECIAL_FORMS: SpecialFormExample[] = [
   },
 ];
 
+export const DOUBLE_R_FORMS = [
+  {
+    prefix: 'ber-',
+    root: 'rambut',
+    result: 'berambut',
+    image: ASSETS.kartu.berambut,
+  },
+  {
+    prefix: 'ber-',
+    root: 'renang',
+    result: 'berenang',
+    image: ASSETS.kartu.berenang,
+  },
+];
+
 export interface MeaningCategory {
   id: string;
   title: string;
@@ -358,10 +373,10 @@ export const READING_WORD_MEANINGS: Record<string, ReadingWordMeaning> = {
 
 export const READING_PARAGRAPHS: string[] = [
   'Pagi ini suasana sekolah tampak bersih dan cerah.',
-  'Nara berjalan ke sekolah sambil bersepatu hitam yang rapi.',
+  'Nara berjalan ke sekolah. Ia bersepatu hitam yang rapi.',
   'Bima datang sambil bersepeda bersama temannya.',
   'Sebelum masuk kelas, semua siswa berkumpul di lapangan.',
-  'Mereka bernyanyi lagu wajib nasional dengan penuh semangat.',
+  'Mereka bernyanyi dengan penuh semangat.',
   'Setelah itu, mereka belajar bahasa Indonesia bersama Bu Rani.',
   'Saat jam istirahat, anak-anak bermain lalu beristirahat di bawah pohon yang berdaun rimbun.',
 ];
@@ -392,7 +407,7 @@ export const READING_QUESTIONS: ReadingQuestion[] = [
   },
   {
     id: 2,
-    question: 'Apa arti kata "bersepatu" pada kalimat kedua?',
+    question: 'Apa arti kata "bersepatu" dalam bacaan di atas?',
     options: ['Membuat sepatu', 'Memakai sepatu', 'Menjual sepatu'],
     correctIndex: 1,
     explanation: 'Awalan ber- pada kata bersepatu bermakna memakai atau mengenakan sepatu.',
@@ -427,17 +442,19 @@ export interface MatchPair {
   root: string;
   prefixed: string;
   prefix: string;
+  image: string;
+  hasBakedHeader?: boolean;
 }
 
 export const MATCH_PAIRS: MatchPair[] = [
-  { id: 'main', root: 'main', prefixed: 'bermain', prefix: 'ber-' },
-  { id: 'ajar', root: 'ajar', prefixed: 'belajar', prefix: 'bel-' },
-  { id: 'kerja', root: 'kerja', prefixed: 'bekerja', prefix: 'be-' },
-  { id: 'renang', root: 'renang', prefixed: 'berenang', prefix: 'ber-' },
-  { id: 'sepatu', root: 'sepatu', prefixed: 'bersepatu', prefix: 'ber-' },
-  { id: 'rambut', root: 'rambut', prefixed: 'berambut', prefix: 'ber-' },
-  { id: 'latih', root: 'latih', prefixed: 'berlatih', prefix: 'ber-' },
-  { id: 'kebun', root: 'kebun', prefixed: 'berkebun', prefix: 'ber-' },
+  { id: 'main', root: 'main', prefixed: 'bermain', prefix: 'ber-', image: ASSETS.kartu.bermain },
+  { id: 'ajar', root: 'ajar', prefixed: 'belajar', prefix: 'bel-', image: ASSETS.kartu.belajar, hasBakedHeader: true },
+  { id: 'kerja', root: 'kerja', prefixed: 'bekerja', prefix: 'be-', image: ASSETS.kartu.bekerja },
+  { id: 'renang', root: 'renang', prefixed: 'berenang', prefix: 'ber-', image: ASSETS.kartu.berenang },
+  { id: 'sepatu', root: 'sepatu', prefixed: 'bersepatu', prefix: 'ber-', image: ASSETS.kartu.bersepatu },
+  { id: 'rambut', root: 'rambut', prefixed: 'berambut', prefix: 'ber-', image: ASSETS.kartu.berambut },
+  { id: 'latih', root: 'latih', prefixed: 'berlatih', prefix: 'ber-', image: ASSETS.kartu.bernyanyi },
+  { id: 'kebun', root: 'kebun', prefixed: 'berkebun', prefix: 'ber-', image: ASSETS.kartu.berkebun },
 ];
 
 // GAME 2: Detektif Kata
@@ -629,7 +646,7 @@ export const SENTENCE_GAME_ITEMS: SentenceGameItem[] = [
     id: 2,
     kind: 'fill',
     before: 'Anak-anak',
-    after: 'bersama dengan gembira.',
+    after: 'dengan gembira di halaman.',
     answer: 'bernyanyi',
     options: ['beternak', 'bernyanyi', 'bekerja'],
     image: ASSETS.kartu.bernyanyi,
@@ -743,11 +760,11 @@ export const EVALUATION_QUESTIONS: EvaluationQuestion[] = [
   {
     id: 3,
     type: 'mc',
-    prompt: 'Lengkapi kalimat sesuai gambar: "Adi ... hitam ke sekolah."',
-    options: ['bersepatu', 'bersepeda', 'berambut', 'berkumpul'],
-    correctAnswer: 'bersepatu',
-    image: ASSETS.kartu.bersepatu,
-    explanation: 'Kata yang tepat untuk memakai sepatu adalah bersepatu (ber- + sepatu).',
+    prompt: 'Lengkapi kalimat sesuai gambar: "Nara ... mengurus tanaman di taman."',
+    options: ['berkebun', 'berenang', 'beternak', 'bernyanyi'],
+    correctAnswer: 'berkebun',
+    image: ASSETS.kartu.berkebun,
+    explanation: 'Kata yang tepat untuk mengurus tanaman di taman adalah berkebun (ber- + kebun).',
   },
   {
     id: 4,
@@ -767,7 +784,7 @@ export const EVALUATION_QUESTIONS: EvaluationQuestion[] = [
     id: 5,
     type: 'find',
     prompt: 'Temukan 2 kata berawalan ber- dalam bacaan pendek berikut! (Hati-hati kata jebakan!)',
-    sentence: 'Pagi ini lantai kelas bersih. Bima bermain bola lalu beristirahat bersama teman.',
+    sentence: 'Pagi ini lantai kelas bersih. Bima bermain bola lalu beristirahat di bawah pohon.',
     targetWords: ['bermain', 'beristirahat'],
     trapWords: ['bersih'],
     explanation:
@@ -777,9 +794,9 @@ export const EVALUATION_QUESTIONS: EvaluationQuestion[] = [
     id: 6,
     type: 'arrange',
     prompt: 'Susun kartu kata berikut menjadi kalimat yang benar!',
-    words: ['kantor.', 'bekerja', 'Ayah', 'di'],
-    correctSentence: 'Ayah bekerja di kantor.',
-    image: ASSETS.kartu.bekerja,
-    explanation: 'Susunan kalimat yang benar adalah "Ayah bekerja di kantor."',
+    words: ['menari', 'Adik', 'sanggar.', 'berlatih', 'di'],
+    correctSentence: 'Adik berlatih menari di sanggar.',
+    image: ASSETS.kartu.bernyanyi,
+    explanation: 'Susunan kalimat yang benar adalah "Adik berlatih menari di sanggar."',
   },
 ];

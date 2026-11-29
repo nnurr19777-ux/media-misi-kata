@@ -3,6 +3,7 @@ import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { Play, RotateCw, Sparkles, CheckCircle2, AlertCircle } from 'lucide-react';
 import { ASSETS } from '../data/assets';
 import {
+  DOUBLE_R_FORMS,
   EXTRA_MEANINGS,
   INTRO_MORPH_EXAMPLES,
   MEANING_CATEGORIES,
@@ -46,6 +47,8 @@ export function MaterialPage({ soundEnabled }: MaterialPageProps) {
   // Tab 2: Bentuk Khusus animation
   const [specialIdx, setSpecialIdx] = useState(0);
   const [specialTransformed, setSpecialTransformed] = useState(true);
+  const [doubleRIdx, setDoubleRIdx] = useState(0);
+  const [doubleRMerged, setDoubleRMerged] = useState(true);
 
   // Tab 4: Flip cards
   const [flippedCards, setFlippedCards] = useState<Record<string, boolean>>({});
@@ -109,6 +112,16 @@ export function MaterialPage({ soundEnabled }: MaterialPageProps) {
     }, 450);
   };
 
+  const toggleDoubleR = (idx: number) => {
+    playClickSound(soundEnabled);
+    setDoubleRIdx(idx);
+    setDoubleRMerged(false);
+    window.setTimeout(() => {
+      setDoubleRMerged(true);
+      playCorrectSound(soundEnabled);
+    }, 450);
+  };
+
   const handleFlipCard = (word: string) => {
     playClickSound(soundEnabled);
     setFlippedCards((prev) => ({ ...prev, [word]: !prev[word] }));
@@ -133,6 +146,7 @@ export function MaterialPage({ soundEnabled }: MaterialPageProps) {
 
   const currentMorph = INTRO_MORPH_EXAMPLES[morphIdx];
   const currentSpecial = SPECIAL_FORMS[specialIdx];
+  const currentDoubleR = DOUBLE_R_FORMS[doubleRIdx];
 
   return (
     <div className="relative min-h-[calc(100vh-88px)] w-full">
@@ -409,6 +423,107 @@ export function MaterialPage({ soundEnabled }: MaterialPageProps) {
                         referrerPolicy="no-referrer"
                         className="w-full h-full object-cover"
                       />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Bagian: r tidak ditulis dua kali */}
+                <div className="bg-white border-4 border-[#FF8A65] rounded-3xl p-6 sm:p-8 flex flex-col gap-5">
+                  <div className="text-center">
+                    <h3 className="font-display font-extrabold text-3xl text-[#2D3047] mb-1">
+                      Huruf r Tidak Ditulis Dua Kali
+                    </h3>
+                    <div className="flex flex-wrap justify-center gap-3 mt-3">
+                      {DOUBLE_R_FORMS.map((dr, idx) => (
+                        <Button3D
+                          key={dr.result}
+                          variant={doubleRIdx === idx ? 'orange' : 'cream'}
+                          onClick={() => toggleDoubleR(idx)}
+                        >
+                          <span>
+                            {dr.prefix} + {dr.root} = {dr.result}
+                          </span>
+                        </Button3D>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-6">
+                    <div className="lg:col-span-8 flex flex-col items-center gap-5">
+                      <div className="flex flex-wrap items-center justify-center gap-4">
+                        <div className="flex items-center px-6 py-4 rounded-2xl bg-[#FFF3E0] border-4 border-[#FF8A65] font-display font-extrabold text-4xl sm:text-5xl text-[#E65100]">
+                          <span>be</span>
+                          <AnimatePresence mode="wait">
+                            {!doubleRMerged ? (
+                              <motion.span
+                                key="r-prefix-show"
+                                initial={{ opacity: 1, scale: 1 }}
+                                exit={{ opacity: 0, y: -12, scale: 0.6 }}
+                                className="text-[#D84315]"
+                              >
+                                r
+                              </motion.span>
+                            ) : (
+                              <motion.span
+                                key="r-prefix-fade"
+                                initial={{ opacity: 0.8 }}
+                                animate={{ opacity: 0.25, scale: 0.7 }}
+                                className="line-through text-slate-400 mx-0.5"
+                              >
+                                r
+                              </motion.span>
+                            )}
+                          </AnimatePresence>
+                          <span>-</span>
+                        </div>
+
+                        <span className="font-display font-extrabold text-4xl text-[#2D3047]">
+                          +
+                        </span>
+
+                        <div className="px-6 py-4 rounded-2xl bg-[#E8F5E9] border-4 border-[#81C784] font-display font-extrabold text-4xl sm:text-5xl text-[#2E7D32]">
+                          {currentDoubleR.root}
+                        </div>
+
+                        <span className="font-display font-extrabold text-4xl text-[#2D3047]">
+                          =
+                        </span>
+
+                        <motion.div
+                          key={`${currentDoubleR.result}-${doubleRMerged}`}
+                          initial={prefersReduced ? false : { scale: 0.85 }}
+                          animate={{ scale: 1 }}
+                          className="px-6 py-4 rounded-2xl bg-[#FFD54F] border-4 border-[#D99B00] text-4xl sm:text-5xl shadow-md"
+                        >
+                          <WordHighlight word={currentDoubleR.result} />
+                        </motion.div>
+                      </div>
+
+                      <div className="bg-[#FFF3E0] border-2 border-[#FF8A65] rounded-2xl px-6 py-4 text-center max-w-2xl">
+                        <p className="text-2xl font-bold text-[#2D3047]">
+                          Jika kata dasar berawalan r, huruf r tidak ditulis dua kali (bukan{' '}
+                          <span className="line-through text-[#D84315]">berrambut</span>).
+                        </p>
+                      </div>
+
+                      <Button3D
+                        variant="yellow"
+                        onClick={() => toggleDoubleR(doubleRIdx)}
+                      >
+                        <Sparkles className="w-6 h-6" />
+                        <span>Putar Animasi Gabung r</span>
+                      </Button3D>
+                    </div>
+
+                    <div className="lg:col-span-4 flex justify-center">
+                      <div className="w-56 h-64 rounded-3xl overflow-hidden border-4 border-[#FF8A65] bg-[#FFF8E1] shadow-lg">
+                        <img
+                          src={currentDoubleR.image}
+                          alt={currentDoubleR.result}
+                          referrerPolicy="no-referrer"
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
                     </div>
                   </div>
                 </div>

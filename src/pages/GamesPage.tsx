@@ -363,7 +363,7 @@ function MatchGame({
                     setSelectedRootId(pair.id);
                   }}
                   whileHover={done || prefersReduced ? undefined : { scale: 1.04 }}
-                  className={`min-h-[68px] px-4 py-3 rounded-2xl border-4 font-display font-extrabold text-2xl cursor-pointer transition-all flex items-center justify-center gap-2 ${
+                  className={`min-h-[84px] px-4 py-3 rounded-2xl border-4 font-display font-extrabold text-2xl cursor-pointer transition-all flex items-center justify-center gap-2 ${
                     done
                       ? 'bg-[#E8F5E9] border-[#81C784] text-[#2E7D32]/60 opacity-60 cursor-default'
                       : selected
@@ -384,7 +384,7 @@ function MatchGame({
           <h2 className="font-display font-extrabold text-2xl text-[#E65100] mb-4 text-center">
             Kata Berawalan ber- (Tempel di Sini)
           </h2>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {shuffledPrefixed.map((pair) => {
               const done = matchedIds.includes(pair.id);
               const isWrong = wrongTargetId === pair.id;
@@ -416,15 +416,25 @@ function MatchGame({
                         ? { x: [-8, 8, -6, 6, 0] }
                         : undefined
                   }
-                  className={`min-h-[68px] px-4 py-3 rounded-2xl border-4 font-display font-extrabold text-2xl cursor-pointer transition-all flex items-center justify-center gap-2 ${
+                  className={`min-h-[84px] px-3 py-2 rounded-2xl border-4 font-display font-extrabold text-2xl cursor-pointer transition-all flex items-center justify-start gap-3 ${
                     done
                       ? 'bg-[#FFF3E0] border-[#FF8A65] shadow-md'
                       : 'bg-white border-[#4FC3F7] hover:bg-[#E1F5FE] shadow-[0_4px_0_#4FC3F7]'
                   }`}
                 >
+                  <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden border-2 border-[#FFD54F] bg-[#FFF8E1] shrink-0">
+                    <img
+                      src={pair.image}
+                      alt={pair.prefixed}
+                      referrerPolicy="no-referrer"
+                      className={`w-full h-full object-cover ${
+                        pair.hasBakedHeader ? 'object-bottom scale-[1.26] origin-bottom' : ''
+                      }`}
+                    />
+                  </div>
                   {done ? (
-                    <span className="inline-flex items-center gap-1.5">
-                      <Sparkles className="w-5 h-5 text-[#E65100]" />
+                    <span className="inline-flex items-center gap-1.5 flex-wrap">
+                      <Sparkles className="w-5 h-5 text-[#E65100] shrink-0" />
                       <WordHighlight word={pair.prefixed} />
                     </span>
                   ) : (
